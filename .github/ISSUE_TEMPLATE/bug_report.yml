@@ -57,7 +57,7 @@ body:
     attributes:
       label: 오류 로그 파일
       description: |
-        로그가 있으면 이 영역으로 파일을 끌어 놓아 첨부하세요. 기본 제출물은 문제 발생 날짜의 VirtualOven-YYYY-MM-DD.jsonl 하나입니다. 로그가 없어도 Issue를 제출할 수 있습니다.
+        로그가 있으면 이 영역으로 파일을 끌어 놓아 첨부하세요. 기본 제출물은 문제 발생 날짜의 VirtualOven-YYYY-MM-DD.log 하나입니다. 로그가 없어도 Issue를 제출할 수 있습니다.
         날짜 파일이 없을 때만 오류 로그 폴더의 README.txt 또는 확장 popup 안내에 따라 current-context, emergency, extension JSONL 중 해당하는 대체 파일 하나를 첨부하세요.
         private\crash와 private\installer의 원본 로그는 첨부하지 마세요.
 

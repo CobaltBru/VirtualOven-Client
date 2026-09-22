@@ -34,7 +34,7 @@ Windows 클라이언트는 확장이 필요할 때 자동으로 실행하므로 
 지원 환경:
 
 - Windows 10·11 64비트
-- 데스크톱 Google Chrome 109 이상
+- 데스크톱 Google Chrome 111 이상
 - 현재 Chrome 계정으로 재생할 수 있는 최대 13시간의 YouTube 종료
   라이브·Premiere 아카이브
 - 최대 13시간의 치지직 라이브와 공식 다시보기
@@ -87,6 +87,20 @@ Chrome 도구 모음의 VirtualOven 아이콘을 누르면 확장 팝업이 열�
 전체 사용이나 현재 플랫폼을 끄면 열려 있던 해당 연결과 VirtualOven 표시 요소를
 즉시 정리하고 새 연결을 시작하지 않습니다. 다시 켜면 다른 플랫폼의 선택에는
 영향을 주지 않고 해당 기능만 사용할 수 있습니다.
+
+### YouTube PiP (개발 빌드)
+
+YouTube의 VirtualOven 탄막 메뉴에서 `PiP`를 켜면 별도 창에서 영상을 재생합니다.
+준비가 끝나면 원본 탭의 영상은 정지하고, 탭의 재생·음량·아카이브 탐색 조작은 PiP에 전달됩니다.
+PiP를 끄거나 창을 닫으면 마지막 상태로 원본 탭에 돌아옵니다. 탄막과 PiP는 따로 켤 수 있습니다.
+
+공개 라이브·아카이브를 최대 1080p와 가능한 높은 프레임률로 재생합니다. 원본 YouTube의 화질
+선택과는 독립적입니다. 라이브 과거 구간 탐색과 로그인 권한이 필요한 영상은 지원하지 않습니다.
+미리 준비된 주소가 있으면 주소 확인 단계를 줄일 수 있지만, 영상·음성 준비 시간은 남습니다.
+복귀 오류가 표시되면 원본 탭에서 재생 버튼을 눌러 주세요.
+
+이 항목은 미배포 개발 빌드 기준입니다. 새 재생 흐름을 적용한 클라이언트와 확장을 함께 사용하고,
+확장을 다시 로드한 뒤 열려 있던 YouTube 탭도 새로고침해야 합니다.
 
 ### Holodex에서 사용하기
 
@@ -406,7 +420,7 @@ breadcrumb는 메모리에만 유지됩니다.
 
 버그리포트 창에는 `로그 기록: 가능`, `일부 누락됨`, `사용할 수 없음` 또는 당일
 용량 상한 상태가 표시됩니다. `오류 로그 폴더 열기`를 누른 뒤 문제가 발생한 날짜의
-`VirtualOven-YYYY-MM-DD.jsonl` 파일 하나를 확인하고 GitHub Issue에 직접
+`VirtualOven-YYYY-MM-DD.log` 파일 하나를 확인하고 GitHub Issue에 직접
 첨부하세요. 영상 관련 incident에는 오류 당시의 영상 source와 실제 적용된
 갤러리·수집 방식·싱크 context가 포함됩니다. 파일과 Issue는 자동으로 업로드되거나
 제출되지 않습니다.
@@ -446,13 +460,13 @@ GitHub Issue를 여세요. 재현 절차·예상 동작·실제 동작을 적고
 그 바로가기도 사용할 수 없으면 탐색기 주소창에
 `%LOCALAPPDATA%\VirtualOven\logs\support`를 입력하세요.
 
-1. 기본 제출물은 문제 발생 날짜의 `VirtualOven-YYYY-MM-DD.jsonl`입니다.
+1. 기본 제출물은 문제 발생 날짜의 `VirtualOven-YYYY-MM-DD.log`입니다.
 2. 프로그램이 즉시 사라졌고 날짜 파일이 없으면
    `VirtualOven-current-context.json`을 대신 제출합니다.
-3. 날짜 파일 없이 상위 `logs` 폴더에 `emergency-*.jsonl`만 있으면 그 파일 하나를
+3. 날짜 파일 없이 상위 `logs` 폴더에 `emergency-*.log`만 있으면 그 파일 하나를
    대신 제출합니다.
 4. Native 연결 전에 발생한 확장 오류는 확장 popup의 `확장 오류 로그`에서 문제
-   날짜의 `VirtualOven-Extension-YYYY-MM-DD.jsonl`을 내보내 제출합니다.
+   날짜의 `VirtualOven-Extension-YYYY-MM-DD.log`을 내보내 제출합니다.
 
 기본 파일과 대체 파일을 한 번에 모두 제출하지 마세요. `private\crash`와
 `private\installer`의 원본 로그는 직접 첨부하지 말고, 공개 Issue에 비밀번호,
